@@ -1,4 +1,21 @@
-# Patching  
+# 1. Maintenance
+When a new release of Torbrowser becomes available, we pull the change to this repository's master branch, make a new branch out of the new release, apply our patch, commit the change to the new branch and tag the commit for later use.  
+e.g. When a new release **tor-browser-52.2.0esr-7.5-1-build2** is available, we take the following steps to update this repository.
+```bash
+git checkout -b jondobrowser-52.2.0esr-7.5-1 tor-browser-52.2.0esr-7.5-1-build2
+# apply patch (Please refer to Patching section)
+...
+git commit -m "patched some stuff"
+# tag and sign the last commit
+git tag -a "jondobrowser-52.2.0esr-7.5-1-build2" [last commit hash]
+git config --local user.signingkey [gpgkey hash]
+git tag -s "jondobrowser-52.2.0esr-7.5-1-build2" -m "patched some stuff"
+# push to remote
+git push origin jondobrowser-52.2.0esr-7.5-1
+git push --tags
+```
+
+# 2. Patching  
 ## Change browser update URL and brand-related strings  
 ```bash
 # Change update URL
@@ -46,7 +63,7 @@ mv ./archivereader_tmp.cpp ./toolkit/mozapps/update/updater/archivereader.cpp
 git grep -l 'addon.id == "torbutton@torproject.org" ||' | xargs sed -i 's/addon.id == "torbutton@torproject.org" ||/addon.id== "torbutton@torproject.org" || addon.id == "info@jondos.de" || addon.id == "jondo-launcher@jondos.de" || addon.id == "jondoswitcher@jondos.de" ||/g'
 git grep -l 'addon.id != "torbutton@torproject.org" &&' | xargs sed -i 's/addon.id != "torbutton@torproject.org" &&/addon.id!= "torbutton@torproject.org" \&\& addon.id != "info@jondos.de" \&\& addon.id != "jondo-launcher@jondos.de" \&\& addon.id != "jondoswitcher@jondos.de" \&\&/g'
 git grep -l 'aAddon.id == "torbutton@torproject.org" ||' | xargs sed -i 's/aAddon.id == "torbutton@torproject.org" ||/aAddon.id== "torbutton@torproject.org" || aAddon.id == "info@jondos.de" || aAddon.id == "jondo-launcher@jondos.de" || aAddon.id == "jondoswitcher@jondos.de" ||/g'
-#enable jondofox addons along with tor addons
+# Enable our addons along with tor addons
 git grep -l 'torbutton%40torproject.org' | xargs sed -i 's/torbutton%40torproject.org/info%40jondos.de/g'
 git grep -l 'tor-launcher%40torproject.org' | xargs sed -i 's/tor-launcher%40torproject.org/jondoswitcher%40jondos.de:0.1.1,jondo-launcher%40jondos.de/g'
 ```
