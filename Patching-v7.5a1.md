@@ -90,3 +90,15 @@ while IFS='' read -r line || [[ -n "$line" ]]; do
 done < "./toolkit/mozapps/update/updater/updater.cpp" > "./updater.cpp.tmp"
 mv ./updater.cpp.tmp ./toolkit/mozapps/update/updater/updater.cpp
 ```
+
+## Change about:tbupdate page & details link  
+After update is done, about:tbupdate page is opened to show the ChangeLog.txt.  
+For updating ChangeLog.txt, please refer to [this wiki page](https://github.com/jondos/jondobrowser-build/wiki/How-to-update-changelog-in-about:tbupdate).  
+Icon and redirect link in this page should be replaced.  
+`./browser/base/content/abouttbupdate/AboutTBUpdateLogo.png` is a 128x128 image.  
+Replace this with jondobrowser's logo.  
+Next, redirect link (startup.homepage_override_url) is contained in `./browser/app/profile/000-tor-browser.js`.  
+```javascript
+pref("startup.homepage_override_url", "https://blog.torproject.org/category/tags/tor-browser");
+```
+Change this to your own blog page.  
